@@ -1,3 +1,5 @@
+from datetime import datetime
+
 from flask import Flask, render_template
 
 app = Flask(__name__)
@@ -17,11 +19,11 @@ news_items = {
 }
 
 name = "Pratchayanon"
-time = "26/12/2025"
+time = datetime.now()
 
 
 @app.route("/")
-def hello_world():
+def index():
     return render_template(
         "index.html", name=name, time=time, news_items=news_items.values()
     )
